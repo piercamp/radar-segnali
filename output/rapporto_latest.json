@@ -1,13 +1,13 @@
 {
-  "generato_utc": "2026-11-25T23:28+00:00",
+  "generato_utc": "2026-11-26T23:32+00:00",
   "seduta": "2026-11-25",
   "seduta_completa": true,
   "titoli_universo": 6404,
-  "titoli_con_prezzi_validi": 5930,
-  "copertura_prezzi": 0.926,
-  "titoli_liquidi": 2033,
+  "titoli_con_prezzi_validi": 5925,
+  "copertura_prezzi": 0.925,
+  "titoli_liquidi": 2032,
   "candidati_analizzati": 60,
-  "candidati_idonei": 60,
+  "candidati_idonei": 59,
   "monitorati_senza_prezzi": [],
   "fonti_ko": {
     "insider_N/D": 0,
