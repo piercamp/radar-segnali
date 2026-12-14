@@ -62,3 +62,9 @@ Ogni sera, dopo la chiusura di Wall Street, GitHub esegue la scansione di **tutt
 - I prezzi arrivano da Yahoo Finance tramite la libreria non ufficiale `yfinance`, che può bloccarsi. Il controllo di copertura impedisce allerte su dati incompleti.
 - GitHub può avviare le esecuzioni programmate con qualche decina di minuti di ritardo.
 - Il modello è un filtro, non una previsione. I pesi vanno rivisti solo con dati di `segnali_performance.csv`, dopo almeno 4–6 settimane.
+
+## Registro delle allerte (dal 15/12/2026)
+
+- `output/allerte_log.csv`: il radar mattina aggiunge una riga per ogni allerta inviata (o una riga `NESSUNA` nei giorni senza allerte). Colonne: data_allerta, seduta_dati, ticker, punteggio, segnali_6, chiusura_rif.
+- `output/allerte_performance.csv`: ogni sera il motore simula le regole del regolamento su ogni allerta (ingresso all'apertura del giorno dell'allerta, stop −3%, metà a +2% e stop a pareggio, target +5%, uscita dopo 20 sedute, costi 1%). Se nello stesso giorno sono toccati stop e profitto si assume prima lo stop.
+- Sintesi in `rapporto_latest.json` → `performance_allerte`.

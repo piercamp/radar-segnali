@@ -26,7 +26,12 @@ def main(provider=None, out_dir: Path | None = None, oggi: dt.date | None = None
     u = cfg["universo"]
     uni = provider.universe(u["borse"])
     monitorati = cfg.get("monitorati", [])
-    extra = [t for t in monitorati + ["SPY"] if t not in set(uni["ticker"])]
+    allerte_path = out_dir / "allerte_log.csv"
+    tick_allerte = []
+    if allerte_path.exists():
+        tick_allerte = [t for t in pd.read_csv(allerte_path, dtype={"ticker": str})["ticker"].dropna().unique()
+                        if t.upper() != "NESSUNA"]
+    extra = [t for t in dict.fromkeys(monitorati + tick_allerte + ["SPY"]) if t not in set(uni["ticker"])]
     prezzi = provider.prices(uni["ticker"].tolist() + extra)
     spy = prezzi.get("SPY")
 
@@ -86,6 +91,10 @@ def main(provider=None, out_dir: Path | None = None, oggi: dt.date | None = None
     ev = track.evaluate(log, prezzi, tr["orizzonti_giorni"])
     ev.round(4).to_csv(out_dir / "segnali_performance.csv", index=False)
 
+    ev_al, perf_al = track.evaluate_alerts(allerte_path, prezzi)
+    if len(ev_al):
+        ev_al.round(4).to_csv(out_dir / "allerte_performance.csv", index=False)
+
     rapporto = {
         "generato_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "seduta": data_seduta,
@@ -100,6 +109,7 @@ def main(provider=None, out_dir: Path | None = None, oggi: dt.date | None = None
         "fonti_ko": {"insider_N/D": int(sum(v is None for v in insider.values())),
                      "short_N/D": int(sum(v is None for v in short.values()))},
         "performance_segnali": track.summary(ev, tr["orizzonti_giorni"]),
+        "performance_allerte": perf_al,
     }
     (out_dir / "rapporto_latest.json").write_text(json.dumps(rapporto, indent=2, ensure_ascii=False))
     return rapporto

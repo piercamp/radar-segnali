@@ -58,3 +58,76 @@ def summary(ev: pd.DataFrame, orizzonti: list[int]) -> dict:
                         "quota_meglio_di_spy": round(float((c > 0).mean()), 2),
                         "extra_rendimento_medio": round(float(c.mean()), 4)}
     return out
+
+
+# --- Allerte effettive del radar mattina -------------------------------------------------------
+# Il radar mattina (attività pianificata) aggiunge una riga per ogni allerta a output/allerte_log.csv
+# (o una riga con ticker "NESSUNA" nei giorni senza allerte). Qui si simula cosa sarebbe successo
+# seguendo le regole del regolamento: ingresso all'apertura della seduta del giorno dell'allerta,
+# stop -3%, presa parziale +2% (metà, poi stop a pareggio), target +5%, uscita a chiusura dopo
+# max_sedute. Se nello stesso giorno sono toccati stop e livello di profitto si assume prima lo stop
+# (ipotesi prudente: con i soli prezzi giornalieri l'ordine non è noto).
+
+COLONNE_ALLERTE = ["data_allerta", "seduta_dati", "ticker", "punteggio", "segnali_6", "chiusura_rif"]
+
+
+def simulate_alert(df: pd.DataFrame, data: str, stop=-0.03, parz=0.02, target=0.05,
+                   max_sedute=20, costo=0.01) -> dict:
+    idx = df.index[df.index.strftime("%Y-%m-%d") >= data]
+    if len(idx) == 0:
+        return {"esito": "in attesa"}
+    i0 = df.index.get_loc(idx[0])
+    entry = float(df["Open"].iloc[i0])
+    lv_stop, lv_parz, lv_tgt = entry * (1 + stop), entry * (1 + parz), entry * (1 + target)
+    quota, realizzato, preso_parz = 1.0, 0.0, False
+    esito, uscita_data = None, None
+    giorni = df.iloc[i0:i0 + max_sedute]
+    for k, (d, r) in enumerate(giorni.iterrows()):
+        o, h, l, c = r["Open"], r["High"], r["Low"], r["Close"]
+        s = entry if preso_parz else lv_stop
+        if k > 0 and o <= s:                      # apertura già sotto lo stop: si esce all'apertura
+            realizzato += quota * (o / entry - 1); quota = 0
+            esito = "pareggio dopo parziale" if preso_parz else "stop (in apertura)"
+        elif l <= s:
+            realizzato += quota * (s / entry - 1); quota = 0
+            esito = "pareggio dopo parziale" if preso_parz else "stop"
+        else:
+            if not preso_parz and h >= lv_parz:
+                realizzato += 0.5 * parz; quota = 0.5; preso_parz = True
+            if h >= lv_tgt:
+                realizzato += quota * target; quota = 0; esito = "target"
+        if quota == 0:
+            uscita_data = str(d.date()); break
+    if quota > 0:
+        if len(giorni) < max_sedute:
+            return {"esito": "aperta", "ingresso": round(entry, 4),
+                    "rend_corrente": round(realizzato + quota * (giorni["Close"].iloc[-1] / entry - 1), 4)}
+        realizzato += quota * (giorni["Close"].iloc[-1] / entry - 1)
+        esito, uscita_data = "scadenza 20 sedute", str(giorni.index[-1].date())
+    return {"esito": esito, "ingresso": round(entry, 4), "data_uscita": uscita_data,
+            "rend_lordo": round(realizzato, 4), "rend_netto": round(realizzato - costo, 4)}
+
+
+def evaluate_alerts(path: Path, prices: dict[str, pd.DataFrame], ev_segnali_orizzonti=(1, 5, 20)):
+    if not path.exists():
+        return pd.DataFrame(), {"allerte_totali": 0, "nota": "registro vuoto"}
+    log = pd.read_csv(path, dtype={"ticker": str})
+    giorni_radar = int(log["data_allerta"].nunique())
+    al = log[log["ticker"].fillna("NESSUNA").str.upper() != "NESSUNA"].copy()
+    righe = []
+    for _, a in al.iterrows():
+        df = prices.get(a["ticker"])
+        rec = a.to_dict()
+        rec.update(simulate_alert(df, a["data_allerta"]) if df is not None else {"esito": "prezzi N/D"})
+        righe.append(rec)
+    ev = pd.DataFrame(righe)
+    chiuse = ev[ev.get("rend_netto", pd.Series(dtype=float)).notna()] if len(ev) else ev
+    out = {"giorni_radar_registrati": giorni_radar, "allerte_totali": int(len(al)),
+           "allerte_chiuse": int(len(chiuse))}
+    if len(chiuse):
+        rn = chiuse["rend_netto"]
+        out.update({"quota_in_utile_netto": round(float((rn > 0).mean()), 2),
+                    "rend_netto_medio": round(float(rn.mean()), 4),
+                    "risultato_eur_200_per_allerta": round(float(rn.sum() * 200), 1),
+                    "esiti": chiuse["esito"].value_counts().to_dict()})
+    return ev, out

@@ -125,3 +125,45 @@ def test_parse_form4():
     </nonDerivativeTransaction></nonDerivativeTable></ownershipDocument>"""
     out = _parse_form4(xml, "2026-11-10")
     assert len(out) == 1 and out[0]["valore_usd"] == 150500 and out[0]["ruolo"] == "CEO"
+
+
+def _ohlc(righe):
+    idx = pd.bdate_range("2026-12-01", periods=len(righe))
+    return pd.DataFrame(righe, columns=["Open", "High", "Low", "Close"], index=idx)
+
+
+def test_allerta_stop():
+    from radar.track import simulate_alert
+    df = _ohlc([(100, 101, 96, 97)] + [(97, 98, 96, 97)] * 25)
+    r = simulate_alert(df, "2026-12-01")
+    assert r["esito"] == "stop" and r["rend_lordo"] == -0.03 and r["rend_netto"] == -0.04
+
+
+def test_allerta_parziale_poi_target():
+    from radar.track import simulate_alert
+    df = _ohlc([(100, 102.5, 99, 102), (102, 105.5, 101, 105)] + [(105, 106, 104, 105)] * 25)
+    r = simulate_alert(df, "2026-12-01")
+    assert r["esito"] == "target" and abs(r["rend_lordo"] - 0.035) < 1e-9
+
+
+def test_allerta_parziale_poi_pareggio():
+    from radar.track import simulate_alert
+    df = _ohlc([(100, 102.5, 99, 101), (101, 101, 99.5, 100)] + [(100, 101, 99, 100)] * 25)
+    r = simulate_alert(df, "2026-12-01")
+    assert r["esito"] == "pareggio dopo parziale" and abs(r["rend_lordo"] - 0.01) < 1e-9
+
+
+def test_allerta_aperta():
+    from radar.track import simulate_alert
+    df = _ohlc([(100, 101, 99, 100.5)] * 3)
+    assert simulate_alert(df, "2026-12-01")["esito"] == "aperta"
+
+
+def test_registro_allerte_nel_rapporto(tmp_path):
+    (tmp_path / "allerte_log.csv").write_text(
+        "data_allerta,seduta_dati,ticker,punteggio,segnali_6,chiusura_rif\n"
+        "2026-09-01,2026-08-31,T001,80,4,50\n2026-09-02,2026-09-01,NESSUNA,,,\n")
+    rap = run.main(provider=FakeProvider(OGGI), out_dir=tmp_path, oggi=OGGI)
+    pa = rap["performance_allerte"]
+    assert pa["giorni_radar_registrati"] == 2 and pa["allerte_totali"] == 1 and pa["allerte_chiuse"] == 1
+    assert (tmp_path / "allerte_performance.csv").exists()
