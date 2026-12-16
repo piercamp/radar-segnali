@@ -1,0 +1,6 @@
+ticker,name,settore,punteggio,completezza,idoneo,veto,note,chiusura,data_chiusura,sma50,sma200,fr_3m,fr_6m,volume_rel_5_50,accumulo_50g,dist_max_52s,atr_pct,insider,fondamentali,short,prossima_trimestrale,p_trend,p_momentum,p_accumulo,p_insider,p_fondamentali,p_short
+SHEL,Shell plc,N/D,36.9,0.85,True,,data trimestrale N/D (da verificare),89.88,2026-12-15,99.3332,90.0778,0.0236,0.1825,0.841,0.9417,-0.1716,0.0218,nessun acquisto,N/D,short 35%,N/D,8.0,20.0,8.85,0.0,,0.0
+WLY,"JOHN WILEY & SONS, INC.",N/D,28.1,0.85,True,,data trimestrale N/D (da verificare),45.36,2026-12-15,49.7616,45.8233,-0.0007,0.0918,1.4339,0.7971,-0.2046,0.0448,nessun acquisto,N/D,short 75%,N/D,8.0,13.0,7.05,0.0,,0.0
+ADEA,Adeia Inc.,N/D,22.4,0.85,True,,volatilità alta (ATR 5.2%); data trimestrale N/D (da verificare),16.13,2026-12-15,18.1791,24.9587,-0.2746,-0.4185,0.8217,0.7265,-0.5267,0.0521,"2 insider, 0.26 mln USD",N/D,short 52%,N/D,0.0,5.0,2.4,15.0,,0.0
+HUBB,HUBBELL INC,N/D,18.5,0.85,True,,data trimestrale N/D (da verificare),411.92,2026-12-15,441.772,474.1992,0.0183,-0.1037,0.8237,0.8615,-0.2646,0.0322,nessun acquisto,N/D,short 42%,N/D,0.0,12.0,6.45,0.0,,0.0
+BH-A,Biglari Holdings Inc.,N/D,76.2,0.8,False,,data trimestrale N/D (da verificare),2022.03,2026-12-15,1886.6668,1793.745,0.2219,0.2122,1.1278,0.9823,-0.1954,0.0465,"1 insider, 23.91 mln USD",N/D,N/D,N/D,25.0,25.0,11.25,15.0,,
