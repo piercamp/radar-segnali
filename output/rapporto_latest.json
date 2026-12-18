@@ -1,23 +1,23 @@
 {
-  "generato_utc": "2026-12-17T02:45+00:00",
-  "seduta": "2026-12-16",
+  "generato_utc": "2026-12-18T01:44+00:00",
+  "seduta": "2026-12-17",
   "seduta_completa": true,
   "titoli_universo": 6382,
-  "titoli_con_prezzi_validi": 5936,
-  "copertura_prezzi": 0.93,
-  "titoli_liquidi": 1959,
-  "candidati_analizzati": 60,
-  "candidati_idonei": 60,
+  "titoli_con_prezzi_validi": 5932,
+  "copertura_prezzi": 0.929,
+  "titoli_liquidi": 6,
+  "candidati_analizzati": 6,
+  "candidati_idonei": 6,
   "monitorati_senza_prezzi": [],
   "fonti_ko": {
     "insider_N/D": 0,
     "short_N/D": 0
   },
   "performance_segnali": {
-    "segnali_totali": 234,
+    "segnali_totali": 240,
     "1g": {
-      "segnali_misurati": 220,
-      "quota_meglio_di_spy": 0.53,
+      "segnali_misurati": 224,
+      "quota_meglio_di_spy": 0.54,
       "extra_rendimento_medio": 0.0025
     },
     "5g": {
