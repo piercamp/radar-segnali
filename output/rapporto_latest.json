@@ -1,34 +1,34 @@
 {
-  "generato_utc": "2026-12-23T02:46+00:00",
-  "seduta": "2026-12-22",
+  "generato_utc": "2026-12-24T02:57+00:00",
+  "seduta": "2026-12-23",
   "seduta_completa": true,
   "titoli_universo": 6363,
-  "titoli_con_prezzi_validi": 5930,
-  "copertura_prezzi": 0.932,
-  "titoli_liquidi": 13,
-  "candidati_analizzati": 13,
-  "candidati_idonei": 13,
+  "titoli_con_prezzi_validi": 5927,
+  "copertura_prezzi": 0.931,
+  "titoli_liquidi": 1249,
+  "candidati_analizzati": 60,
+  "candidati_idonei": 60,
   "monitorati_senza_prezzi": [],
   "fonti_ko": {
     "insider_N/D": 0,
-    "short_N/D": 2
+    "short_N/D": 1
   },
   "performance_segnali": {
-    "segnali_totali": 269,
+    "segnali_totali": 279,
     "1g": {
-      "segnali_misurati": 249,
-      "quota_meglio_di_spy": 0.5,
-      "extra_rendimento_medio": 0.0009
+      "segnali_misurati": 263,
+      "quota_meglio_di_spy": 0.49,
+      "extra_rendimento_medio": 0.0003
     },
     "5g": {
-      "segnali_misurati": 224,
-      "quota_meglio_di_spy": 0.45,
-      "extra_rendimento_medio": 0.0006
+      "segnali_misurati": 227,
+      "quota_meglio_di_spy": 0.44,
+      "extra_rendimento_medio": 0.0002
     },
     "20g": {
-      "segnali_misurati": 70,
-      "quota_meglio_di_spy": 0.56,
-      "extra_rendimento_medio": 0.0108
+      "segnali_misurati": 85,
+      "quota_meglio_di_spy": 0.54,
+      "extra_rendimento_medio": 0.0061
     }
   },
   "performance_allerte": {
