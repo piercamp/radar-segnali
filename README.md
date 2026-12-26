@@ -63,8 +63,9 @@ Ogni sera, dopo la chiusura di Wall Street, GitHub esegue la scansione di **tutt
 - GitHub può avviare le esecuzioni programmate con qualche decina di minuti di ritardo.
 - Il modello è un filtro, non una previsione. I pesi vanno rivisti solo con dati di `segnali_performance.csv`, dopo almeno 4–6 settimane.
 
-## Registro delle allerte (dal 15/12/2026)
+## Registro delle allerte (radar mattina e radar sera)
 
-- `output/allerte_log.csv`: il radar mattina aggiunge una riga per ogni allerta inviata (o una riga `NESSUNA` nei giorni senza allerte). Colonne: data_allerta, seduta_dati, ticker, punteggio, segnali_6, chiusura_rif.
-- `output/allerte_performance.csv`: ogni sera il motore simula le regole del regolamento su ogni allerta (ingresso all'apertura del giorno dell'allerta, stop −3%, metà a +2% e stop a pareggio, target +5%, uscita dopo 20 sedute, costi 1%). Se nello stesso giorno sono toccati stop e profitto si assume prima lo stop.
-- Sintesi in `rapporto_latest.json` → `performance_allerte`.
+- `output/allerte_log.csv`: una riga per ogni allerta inviata, o una riga `NESSUNA` nei giorni senza allerte. Colonne: data_allerta, radar (mattina/sera), seduta_dati, ticker, punteggio, segnali_6 (vuoto per la sera), chiusura_rif.
+- `radar/registra_allerte.py`: scrive le righe, le invia a GitHub, riprova in caso di conflitto e rilegge il file dal server per conferma. Con `--prova` controlla solo l'accesso.
+- `output/allerte_performance.csv`: ogni sera il motore simula le regole del regolamento su ogni allerta (stop −3%, metà a +2% e stop a pareggio, target +5%, uscita dopo 20 sedute, costi 1%). Ingresso all'apertura del giorno dell'allerta per la mattina, all'apertura della seduta successiva per la sera. Se nello stesso giorno sono toccati stop e profitto si assume prima lo stop.
+- Sintesi in `rapporto_latest.json` → `performance_allerte`, totale e per radar.

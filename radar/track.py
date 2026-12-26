@@ -61,19 +61,21 @@ def summary(ev: pd.DataFrame, orizzonti: list[int]) -> dict:
 
 
 # --- Allerte effettive del radar mattina -------------------------------------------------------
-# Il radar mattina (attività pianificata) aggiunge una riga per ogni allerta a output/allerte_log.csv
+# I radar mattina e sera (attività pianificate) aggiungono una riga per ogni allerta a output/allerte_log.csv
 # (o una riga con ticker "NESSUNA" nei giorni senza allerte). Qui si simula cosa sarebbe successo
-# seguendo le regole del regolamento: ingresso all'apertura della seduta del giorno dell'allerta,
+# seguendo le regole del regolamento: ingresso all'apertura della seduta del giorno dell'allerta
+# (per il radar sera, che esce a seduta in corso, all'apertura della seduta successiva),
 # stop -3%, presa parziale +2% (metà, poi stop a pareggio), target +5%, uscita a chiusura dopo
 # max_sedute. Se nello stesso giorno sono toccati stop e livello di profitto si assume prima lo stop
 # (ipotesi prudente: con i soli prezzi giornalieri l'ordine non è noto).
 
-COLONNE_ALLERTE = ["data_allerta", "seduta_dati", "ticker", "punteggio", "segnali_6", "chiusura_rif"]
+COLONNE_ALLERTE = ["data_allerta", "radar", "seduta_dati", "ticker", "punteggio", "segnali_6", "chiusura_rif"]
 
 
 def simulate_alert(df: pd.DataFrame, data: str, stop=-0.03, parz=0.02, target=0.05,
-                   max_sedute=20, costo=0.01) -> dict:
-    idx = df.index[df.index.strftime("%Y-%m-%d") >= data]
+                   max_sedute=20, costo=0.01, dal_giorno_dopo=False) -> dict:
+    giorni_idx = df.index.strftime("%Y-%m-%d")
+    idx = df.index[giorni_idx > data] if dal_giorno_dopo else df.index[giorni_idx >= data]
     if len(idx) == 0:
         return {"esito": "in attesa"}
     i0 = df.index.get_loc(idx[0])
@@ -112,22 +114,34 @@ def evaluate_alerts(path: Path, prices: dict[str, pd.DataFrame], ev_segnali_oriz
     if not path.exists():
         return pd.DataFrame(), {"allerte_totali": 0, "nota": "registro vuoto"}
     log = pd.read_csv(path, dtype={"ticker": str})
+    if "radar" not in log:
+        log["radar"] = "mattina"
+    log["radar"] = log["radar"].fillna("mattina")
     giorni_radar = int(log["data_allerta"].nunique())
     al = log[log["ticker"].fillna("NESSUNA").str.upper() != "NESSUNA"].copy()
     righe = []
     for _, a in al.iterrows():
         df = prices.get(a["ticker"])
         rec = a.to_dict()
-        rec.update(simulate_alert(df, a["data_allerta"]) if df is not None else {"esito": "prezzi N/D"})
+        rec.update(simulate_alert(df, a["data_allerta"], dal_giorno_dopo=a["radar"] == "sera") if df is not None else {"esito": "prezzi N/D"})
         righe.append(rec)
     ev = pd.DataFrame(righe)
-    chiuse = ev[ev.get("rend_netto", pd.Series(dtype=float)).notna()] if len(ev) else ev
-    out = {"giorni_radar_registrati": giorni_radar, "allerte_totali": int(len(al)),
-           "allerte_chiuse": int(len(chiuse))}
+    # finché tutte le allerte sono aperte la colonna rend_netto non esiste
+    chiuse = ev[ev["rend_netto"].notna()] if "rend_netto" in ev else ev.iloc[0:0]
+    out = {"giorni_radar_registrati": giorni_radar, **_sintesi(al, chiuse)}
+    out["per_radar"] = {
+        r: {"giorni_registrati": int(log.loc[log["radar"] == r, "data_allerta"].nunique()),
+            **_sintesi(al[al["radar"] == r], chiuse[chiuse["radar"] == r] if len(chiuse) else chiuse)}
+        for r in ("mattina", "sera")}
+    return ev, out
+
+
+def _sintesi(al: pd.DataFrame, chiuse: pd.DataFrame) -> dict:
+    out = {"allerte_totali": int(len(al)), "allerte_chiuse": int(len(chiuse))}
     if len(chiuse):
         rn = chiuse["rend_netto"]
         out.update({"quota_in_utile_netto": round(float((rn > 0).mean()), 2),
                     "rend_netto_medio": round(float(rn.mean()), 4),
                     "risultato_eur_200_per_allerta": round(float(rn.sum() * 200), 1),
                     "esiti": chiuse["esito"].value_counts().to_dict()})
-    return ev, out
+    return out

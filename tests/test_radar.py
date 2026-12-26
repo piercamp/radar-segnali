@@ -167,3 +167,54 @@ def test_registro_allerte_nel_rapporto(tmp_path):
     pa = rap["performance_allerte"]
     assert pa["giorni_radar_registrati"] == 2 and pa["allerte_totali"] == 1 and pa["allerte_chiuse"] == 1
     assert (tmp_path / "allerte_performance.csv").exists()
+
+
+def test_allerta_sera_entra_il_giorno_dopo():
+    from radar.track import simulate_alert
+    df = _ohlc([(100, 101, 90, 91), (200, 201, 199, 200)] + [(200, 201, 199, 200)] * 3)
+    r = simulate_alert(df, "2026-12-01", dal_giorno_dopo=True)
+    assert r["ingresso"] == 200 and r["esito"] == "aperta"
+
+
+def test_registra_allerte_su_server(tmp_path):
+    import json
+    import subprocess
+    from radar.registra_allerte import leggi, registra
+
+    def g(cwd, *a):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *a], cwd=cwd, check=True,
+                              capture_output=True, text=True).stdout
+    srv, a, b = tmp_path / "srv.git", tmp_path / "a", tmp_path / "b"
+    g(tmp_path, "init", "--bare", "-b", "main", str(srv))
+    g(tmp_path, "clone", str(srv), str(a))
+    g(a, "checkout", "-B", "main")
+    (a / "output").mkdir()
+    (a / "output/allerte_log.csv").write_text(
+        "data_allerta,seduta_dati,ticker,punteggio,segnali_6,chiusura_rif\n2026-12-01,2026-11-30,OLD,70,3,9\n")
+    (a / "output/rapporto_latest.json").write_text(json.dumps({"seduta": "2026-12-24"}))
+    (a / "output/candidati_latest.csv").write_text("ticker,punteggio,chiusura\nABC,80,10\nXYZ,79,20\n")
+    g(a, "add", ".")
+    g(a, "commit", "-m", "x")
+    g(a, "push", "origin", "main")
+    g(tmp_path, "clone", str(srv), str(b))
+    registra(a, "mattina", ["ABC:4", "XYZ:3"], "2026-12-28", attesa=0)
+    registra(b, "sera", [], "2026-12-28", attesa=0)            # copia vecchia: deve riallinearsi
+    registra(a, "mattina", ["XYZ:5"], "2026-12-28", attesa=0)   # riesecuzione: niente doppioni
+    righe = leggi(g(srv, "show", "main:output/allerte_log.csv"))
+    assert [(r["radar"], r["ticker"], r["segnali_6"]) for r in righe] == [
+        ("mattina", "OLD", "3"), ("sera", "NESSUNA", ""), ("mattina", "XYZ", "5")]
+    try:
+        registra(a, "sera", ["ZZZ"], "2026-12-28", attesa=0)
+        assert False
+    except ValueError:
+        pass
+
+
+def test_registro_con_sole_allerte_aperte(tmp_path):
+    from radar.track import evaluate_alerts
+    p = tmp_path / "allerte_log.csv"
+    p.write_text("data_allerta,radar,seduta_dati,ticker,punteggio,segnali_6,chiusura_rif\n"
+                 "2026-12-01,mattina,2026-11-30,ABC,80,4,100\n2026-12-01,sera,2026-11-30,NESSUNA,,,\n")
+    ev, out = evaluate_alerts(p, {"ABC": _ohlc([(100, 101, 99, 100.5)] * 3)})
+    assert ev["esito"].tolist() == ["aperta"] and out["allerte_totali"] == 1 and out["allerte_chiuse"] == 0
+    assert out["per_radar"]["sera"] == {"giorni_registrati": 1, "allerte_totali": 0, "allerte_chiuse": 0}
