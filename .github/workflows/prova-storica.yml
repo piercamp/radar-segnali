@@ -22,7 +22,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.txt scikit-learn
       - name: Collaudo (dati simulati)
         run: python -m pytest -q prova_storica
       - uses: actions/cache/restore@v4
@@ -40,7 +40,9 @@ jobs:
           path: cache_prova
           key: prova-${{ hashFiles('prova_storica/dati.py') }}
       - name: Prova
-        run: python -m prova_storica.prova
+        run: test -f prova_storica/risultati/risultati.json || python -m prova_storica.prova
+      - name: Analisi dei rialzi oltre il 50%
+        run: python -m prova_storica.vincitori
       - name: Salva i risultati sul ramo
         run: |
           git config user.name "radar-bot"
