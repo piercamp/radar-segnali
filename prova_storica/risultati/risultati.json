@@ -33,22 +33,22 @@
     "netto_1.0%": -0.0149,
     "in_utile_netto_1.0%": 0.2539,
     "portafoglio_1.0%": {
-     "operazioni_mese": 37.1944,
-     "rend_mensile_medio": -0.1121,
-     "mesi_positivi": 0.0,
+     "operazioni_mese": 4.9722,
+     "rend_mensile_medio": -0.0111,
+     "mesi_positivi": 0.0139,
      "mesi_sopra_3_5": 0.0,
-     "calo_massimo": -8.0712,
-     "capitale_finale": -7071.2184
+     "calo_massimo": -0.8006,
+     "capitale_finale": 199.3677
     },
     "netto_2.5%": -0.0299,
     "in_utile_netto_2.5%": 0.2529,
     "portafoglio_2.5%": {
-     "operazioni_mese": 37.1944,
-     "rend_mensile_medio": -0.2237,
+     "operazioni_mese": 2.1667,
+     "rend_mensile_medio": -0.0111,
      "mesi_positivi": 0.0,
      "mesi_sopra_3_5": 0.0,
-     "calo_massimo": -16.1052,
-     "capitale_finale": -15105.2184
+     "calo_massimo": -0.8003,
+     "capitale_finale": 199.6976
     }
    },
    "2023-2026": {
@@ -64,22 +64,86 @@
     "netto_1.0%": -0.0145,
     "in_utile_netto_1.0%": 0.2664,
     "portafoglio_1.0%": {
-     "operazioni_mese": 42.6667,
-     "rend_mensile_medio": -0.1229,
-     "mesi_positivi": 0.0,
+     "operazioni_mese": 5.4375,
+     "rend_mensile_medio": -0.0167,
+     "mesi_positivi": 0.0208,
      "mesi_sopra_3_5": 0.0,
-     "calo_massimo": -5.8995,
-     "capitale_finale": -4899.4531
+     "calo_massimo": -0.8035,
+     "capitale_finale": 196.458
     },
     "netto_2.5%": -0.0295,
     "in_utile_netto_2.5%": 0.2655,
     "portafoglio_2.5%": {
-     "operazioni_mese": 42.6667,
-     "rend_mensile_medio": -0.2509,
+     "operazioni_mese": 2.7083,
+     "rend_mensile_medio": -0.0167,
      "mesi_positivi": 0.0,
      "mesi_sopra_3_5": 0.0,
-     "calo_massimo": -12.0435,
-     "capitale_finale": -11043.4531
+     "calo_massimo": -0.8023,
+     "capitale_finale": 197.6911
+    }
+   }
+  },
+  "attuale_ottimista": {
+   "2017-2022": {
+    "operazioni": 2989,
+    "giorni_medi": 2.4,
+    "lordo_medio": 0.0024,
+    "lordo_mediano": 0.01,
+    "vs_spy": 0.0018,
+    "vs_media": 0.0022,
+    "t_vs_media": 2.8817,
+    "in_utile_lordo": 0.6199,
+    "peggior_5pct": -0.03,
+    "netto_1.0%": -0.0076,
+    "in_utile_netto_1.0%": 0.3105,
+    "portafoglio_1.0%": {
+     "operazioni_mese": 7.3194,
+     "rend_mensile_medio": -0.0112,
+     "mesi_positivi": 0.0972,
+     "mesi_sopra_3_5": 0.0,
+     "calo_massimo": -0.8048,
+     "capitale_finale": 195.1605
+    },
+    "netto_2.5%": -0.0226,
+    "in_utile_netto_2.5%": 0.3095,
+    "portafoglio_2.5%": {
+     "operazioni_mese": 2.3333,
+     "rend_mensile_medio": -0.0112,
+     "mesi_positivi": 0.0,
+     "mesi_sopra_3_5": 0.0,
+     "calo_massimo": -0.8078,
+     "capitale_finale": 192.2241
+    }
+   },
+   "2023-2026": {
+    "operazioni": 2166,
+    "giorni_medi": 1.9,
+    "lordo_medio": 0.0031,
+    "lordo_mediano": 0.01,
+    "vs_spy": 0.0023,
+    "vs_media": 0.0028,
+    "t_vs_media": 3.805,
+    "in_utile_lordo": 0.6297,
+    "peggior_5pct": -0.03,
+    "netto_1.0%": -0.0069,
+    "in_utile_netto_1.0%": 0.3209,
+    "portafoglio_1.0%": {
+     "operazioni_mese": 10.6667,
+     "rend_mensile_medio": -0.0167,
+     "mesi_positivi": 0.1042,
+     "mesi_sopra_3_5": 0.0,
+     "calo_massimo": -0.8013,
+     "capitale_finale": 198.7465
+    },
+    "netto_2.5%": -0.0219,
+    "in_utile_netto_2.5%": 0.3199,
+    "portafoglio_2.5%": {
+     "operazioni_mese": 3.0,
+     "rend_mensile_medio": -0.0167,
+     "mesi_positivi": 0.0,
+     "mesi_sopra_3_5": 0.0,
+     "calo_massimo": -0.8021,
+     "capitale_finale": 197.9072
     }
    }
   },
@@ -97,22 +161,22 @@
     "netto_1.0%": 0.0108,
     "in_utile_netto_1.0%": 0.4138,
     "portafoglio_1.0%": {
-     "operazioni_mese": 0.9028,
-     "rend_mensile_medio": 0.0114,
+     "operazioni_mese": 0.8889,
+     "rend_mensile_medio": 0.0118,
      "mesi_positivi": 0.2778,
-     "mesi_sopra_3_5": 0.1806,
-     "calo_massimo": -0.0985,
-     "capitale_finale": 1817.908
+     "mesi_sopra_3_5": 0.1944,
+     "calo_massimo": -0.0961,
+     "capitale_finale": 1848.2564
     },
     "netto_2.5%": -0.0042,
     "in_utile_netto_2.5%": 0.3946,
     "portafoglio_2.5%": {
-     "operazioni_mese": 0.9028,
-     "rend_mensile_medio": 0.0087,
-     "mesi_positivi": 0.2778,
-     "mesi_sopra_3_5": 0.1667,
-     "calo_massimo": -0.1447,
-     "capitale_finale": 1622.908
+     "operazioni_mese": 0.8611,
+     "rend_mensile_medio": 0.0051,
+     "mesi_positivi": 0.2361,
+     "mesi_sopra_3_5": 0.1389,
+     "calo_massimo": -0.177,
+     "capitale_finale": 1366.853
     }
    },
    "2023-2026": {
@@ -161,22 +225,22 @@
     "netto_1.0%": 0.0017,
     "in_utile_netto_1.0%": 0.4,
     "portafoglio_1.0%": {
-     "operazioni_mese": 0.7917,
-     "rend_mensile_medio": 0.0004,
-     "mesi_positivi": 0.1806,
+     "operazioni_mese": 0.7361,
+     "rend_mensile_medio": -0.0003,
+     "mesi_positivi": 0.1944,
      "mesi_sopra_3_5": 0.0972,
-     "calo_massimo": -0.2129,
-     "capitale_finale": 1030.1547
+     "calo_massimo": -0.2081,
+     "capitale_finale": 975.4832
     },
     "netto_2.5%": -0.0133,
     "in_utile_netto_2.5%": 0.3714,
     "portafoglio_2.5%": {
-     "operazioni_mese": 0.7917,
-     "rend_mensile_medio": -0.002,
+     "operazioni_mese": 0.6806,
+     "rend_mensile_medio": -0.0021,
      "mesi_positivi": 0.1528,
-     "mesi_sopra_3_5": 0.0972,
-     "calo_massimo": -0.2686,
-     "capitale_finale": 859.1547
+     "mesi_sopra_3_5": 0.0833,
+     "calo_massimo": -0.2558,
+     "capitale_finale": 852.2747
     }
    },
    "2023-2026": {
@@ -192,22 +256,22 @@
     "netto_1.0%": 0.0285,
     "in_utile_netto_1.0%": 0.4859,
     "portafoglio_1.0%": {
-     "operazioni_mese": 1.1042,
-     "rend_mensile_medio": 0.0178,
+     "operazioni_mese": 1.0833,
+     "rend_mensile_medio": 0.0167,
      "mesi_positivi": 0.3125,
-     "mesi_sopra_3_5": 0.2292,
-     "calo_massimo": -0.0938,
-     "capitale_finale": 1856.1871
+     "mesi_sopra_3_5": 0.1875,
+     "calo_massimo": -0.0963,
+     "capitale_finale": 1802.4467
     },
     "netto_2.5%": 0.0135,
     "in_utile_netto_2.5%": 0.4472,
     "portafoglio_2.5%": {
-     "operazioni_mese": 1.1042,
-     "rend_mensile_medio": 0.0145,
-     "mesi_positivi": 0.2917,
-     "mesi_sopra_3_5": 0.2083,
-     "calo_massimo": -0.1212,
-     "capitale_finale": 1697.1871
+     "operazioni_mese": 1.0625,
+     "rend_mensile_medio": 0.0108,
+     "mesi_positivi": 0.25,
+     "mesi_sopra_3_5": 0.1875,
+     "calo_massimo": -0.1338,
+     "capitale_finale": 1516.0277
     }
    }
   },
@@ -226,21 +290,21 @@
     "in_utile_netto_1.0%": 0.4521,
     "portafoglio_1.0%": {
      "operazioni_mese": 1.0278,
-     "rend_mensile_medio": 0.0044,
+     "rend_mensile_medio": 0.003,
      "mesi_positivi": 0.1667,
      "mesi_sopra_3_5": 0.1389,
-     "calo_massimo": -0.2295,
-     "capitale_finale": 1315.5527
+     "calo_massimo": -0.2472,
+     "capitale_finale": 1216.3319
     },
     "netto_2.5%": -0.0024,
     "in_utile_netto_2.5%": 0.424,
     "portafoglio_2.5%": {
-     "operazioni_mese": 1.0278,
-     "rend_mensile_medio": 0.0013,
-     "mesi_positivi": 0.1667,
-     "mesi_sopra_3_5": 0.0972,
-     "calo_massimo": -0.2912,
-     "capitale_finale": 1093.5527
+     "operazioni_mese": 0.9722,
+     "rend_mensile_medio": 0.0,
+     "mesi_positivi": 0.1806,
+     "mesi_sopra_3_5": 0.125,
+     "calo_massimo": -0.3145,
+     "capitale_finale": 1002.5652
     }
    },
    "2023-2026": {
@@ -256,22 +320,22 @@
     "netto_1.0%": 0.0363,
     "in_utile_netto_1.0%": 0.4853,
     "portafoglio_1.0%": {
-     "operazioni_mese": 1.125,
-     "rend_mensile_medio": 0.0069,
-     "mesi_positivi": 0.2917,
-     "mesi_sopra_3_5": 0.125,
-     "calo_massimo": -0.1061,
-     "capitale_finale": 1330.7617
+     "operazioni_mese": 1.1042,
+     "rend_mensile_medio": 0.0061,
+     "mesi_positivi": 0.2708,
+     "mesi_sopra_3_5": 0.1667,
+     "calo_massimo": -0.0825,
+     "capitale_finale": 1290.581
     },
     "netto_2.5%": 0.0213,
     "in_utile_netto_2.5%": 0.4526,
     "portafoglio_2.5%": {
-     "operazioni_mese": 1.125,
-     "rend_mensile_medio": 0.0035,
-     "mesi_positivi": 0.25,
+     "operazioni_mese": 1.0208,
+     "rend_mensile_medio": -0.0016,
+     "mesi_positivi": 0.2292,
      "mesi_sopra_3_5": 0.125,
-     "calo_massimo": -0.1187,
-     "capitale_finale": 1168.7617
+     "calo_massimo": -0.2004,
+     "capitale_finale": 920.8255
     }
    }
   },
@@ -289,22 +353,22 @@
     "netto_1.0%": 0.0176,
     "in_utile_netto_1.0%": 0.4639,
     "portafoglio_1.0%": {
-     "operazioni_mese": 2.1111,
-     "rend_mensile_medio": 0.0031,
-     "mesi_positivi": 0.3611,
-     "mesi_sopra_3_5": 0.2361,
-     "calo_massimo": -0.4699,
-     "capitale_finale": 1222.8218
+     "operazioni_mese": 1.375,
+     "rend_mensile_medio": -0.0054,
+     "mesi_positivi": 0.2778,
+     "mesi_sopra_3_5": 0.1806,
+     "calo_massimo": -0.6181,
+     "capitale_finale": 610.6047
     },
     "netto_2.5%": 0.0026,
     "in_utile_netto_2.5%": 0.4361,
     "portafoglio_2.5%": {
-     "operazioni_mese": 2.1111,
-     "rend_mensile_medio": -0.0032,
-     "mesi_positivi": 0.3333,
-     "mesi_sopra_3_5": 0.2222,
-     "calo_massimo": -0.6144,
-     "capitale_finale": 766.8218
+     "operazioni_mese": 1.0694,
+     "rend_mensile_medio": -0.0079,
+     "mesi_positivi": 0.25,
+     "mesi_sopra_3_5": 0.1528,
+     "calo_massimo": -0.7343,
+     "capitale_finale": 428.8881
     }
    },
    "2023-2026": {
@@ -320,22 +384,22 @@
     "netto_1.0%": 0.0215,
     "in_utile_netto_1.0%": 0.4595,
     "portafoglio_1.0%": {
-     "operazioni_mese": 2.3125,
-     "rend_mensile_medio": 0.0077,
+     "operazioni_mese": 2.125,
+     "rend_mensile_medio": 0.01,
      "mesi_positivi": 0.3958,
-     "mesi_sopra_3_5": 0.2292,
-     "calo_massimo": -0.2455,
-     "capitale_finale": 1370.8523
+     "mesi_sopra_3_5": 0.2083,
+     "calo_massimo": -0.1883,
+     "capitale_finale": 1478.1729
     },
     "netto_2.5%": 0.0065,
     "in_utile_netto_2.5%": 0.4429,
     "portafoglio_2.5%": {
-     "operazioni_mese": 2.3125,
-     "rend_mensile_medio": 0.0008,
-     "mesi_positivi": 0.3125,
-     "mesi_sopra_3_5": 0.2292,
-     "calo_massimo": -0.3581,
-     "capitale_finale": 1037.8523
+     "operazioni_mese": 1.8958,
+     "rend_mensile_medio": 0.0024,
+     "mesi_positivi": 0.3542,
+     "mesi_sopra_3_5": 0.25,
+     "calo_massimo": -0.2753,
+     "capitale_finale": 1113.8601
     }
    }
   },
@@ -353,22 +417,22 @@
     "netto_1.0%": -0.0014,
     "in_utile_netto_1.0%": 0.4942,
     "portafoglio_1.0%": {
-     "operazioni_mese": 10.4861,
-     "rend_mensile_medio": -0.0074,
-     "mesi_positivi": 0.4583,
-     "mesi_sopra_3_5": 0.1944,
-     "calo_massimo": -0.6338,
-     "capitale_finale": 467.6086
+     "operazioni_mese": 6.9306,
+     "rend_mensile_medio": -0.0086,
+     "mesi_positivi": 0.4306,
+     "mesi_sopra_3_5": 0.0972,
+     "calo_massimo": -0.6651,
+     "capitale_finale": 381.1611
     },
     "netto_2.5%": -0.0164,
     "in_utile_netto_2.5%": 0.3727,
     "portafoglio_2.5%": {
-     "operazioni_mese": 10.4861,
-     "rend_mensile_medio": -0.0389,
-     "mesi_positivi": 0.25,
-     "mesi_sopra_3_5": 0.125,
-     "calo_massimo": -2.7974,
-     "capitale_finale": -1797.3914
+     "operazioni_mese": 3.4306,
+     "rend_mensile_medio": -0.0112,
+     "mesi_positivi": 0.1528,
+     "mesi_sopra_3_5": 0.0417,
+     "calo_massimo": -0.806,
+     "capitale_finale": 194.0411
     }
    },
    "2023-2026": {
@@ -384,22 +448,22 @@
     "netto_1.0%": -0.0028,
     "in_utile_netto_1.0%": 0.4748,
     "portafoglio_1.0%": {
-     "operazioni_mese": 10.2083,
-     "rend_mensile_medio": -0.0147,
-     "mesi_positivi": 0.4375,
-     "mesi_sopra_3_5": 0.3125,
-     "calo_massimo": -0.7526,
-     "capitale_finale": 296.0536
+     "operazioni_mese": 7.75,
+     "rend_mensile_medio": -0.0101,
+     "mesi_positivi": 0.4167,
+     "mesi_sopra_3_5": 0.25,
+     "calo_massimo": -0.5502,
+     "capitale_finale": 512.9323
     },
     "netto_2.5%": -0.0178,
     "in_utile_netto_2.5%": 0.3694,
     "portafoglio_2.5%": {
-     "operazioni_mese": 10.2083,
-     "rend_mensile_medio": -0.0453,
+     "operazioni_mese": 3.9583,
+     "rend_mensile_medio": -0.0177,
      "mesi_positivi": 0.3125,
-     "mesi_sopra_3_5": 0.1667,
-     "calo_massimo": -2.1134,
-     "capitale_finale": -1173.9464
+     "mesi_sopra_3_5": 0.1042,
+     "calo_massimo": -0.8565,
+     "capitale_finale": 151.3291
     }
    }
   },
@@ -417,22 +481,22 @@
     "netto_1.0%": 0.0021,
     "in_utile_netto_1.0%": 0.5029,
     "portafoglio_1.0%": {
-     "operazioni_mese": 7.75,
-     "rend_mensile_medio": 0.0012,
-     "mesi_positivi": 0.5278,
-     "mesi_sopra_3_5": 0.2778,
-     "calo_massimo": -0.3467,
-     "capitale_finale": 1087.7998
+     "operazioni_mese": 7.5556,
+     "rend_mensile_medio": -0.0001,
+     "mesi_positivi": 0.5556,
+     "mesi_sopra_3_5": 0.2639,
+     "calo_massimo": -0.3561,
+     "capitale_finale": 989.8287
     },
     "netto_2.5%": -0.0129,
     "in_utile_netto_2.5%": 0.4266,
     "portafoglio_2.5%": {
-     "operazioni_mese": 7.75,
-     "rend_mensile_medio": -0.022,
-     "mesi_positivi": 0.3611,
-     "mesi_sopra_3_5": 0.2222,
-     "calo_massimo": -1.5729,
-     "capitale_finale": -586.2002
+     "operazioni_mese": 4.1389,
+     "rend_mensile_medio": -0.0109,
+     "mesi_positivi": 0.3472,
+     "mesi_sopra_3_5": 0.1944,
+     "calo_massimo": -0.8119,
+     "capitale_finale": 215.0742
     }
    },
    "2023-2026": {
@@ -448,22 +512,22 @@
     "netto_1.0%": -0.0005,
     "in_utile_netto_1.0%": 0.4903,
     "portafoglio_1.0%": {
-     "operazioni_mese": 7.6667,
-     "rend_mensile_medio": 0.0097,
-     "mesi_positivi": 0.5417,
+     "operazioni_mese": 7.6042,
+     "rend_mensile_medio": 0.0134,
+     "mesi_positivi": 0.5833,
      "mesi_sopra_3_5": 0.3958,
-     "calo_massimo": -0.2128,
-     "capitale_finale": 1463.8391
+     "calo_massimo": -0.1753,
+     "capitale_finale": 1643.6333
     },
     "netto_2.5%": -0.0155,
     "in_utile_netto_2.5%": 0.4217,
     "portafoglio_2.5%": {
-     "operazioni_mese": 7.6667,
-     "rend_mensile_medio": -0.0133,
-     "mesi_positivi": 0.4583,
+     "operazioni_mese": 6.6875,
+     "rend_mensile_medio": -0.0072,
+     "mesi_positivi": 0.4792,
      "mesi_sopra_3_5": 0.3333,
-     "calo_massimo": -0.6582,
-     "capitale_finale": 359.8391
+     "calo_massimo": -0.4758,
+     "capitale_finale": 652.9543
     }
    }
   },
@@ -481,22 +545,22 @@
     "netto_1.0%": -0.0025,
     "in_utile_netto_1.0%": 0.4783,
     "portafoglio_1.0%": {
-     "operazioni_mese": 6.0556,
-     "rend_mensile_medio": -0.0,
-     "mesi_positivi": 0.5139,
-     "mesi_sopra_3_5": 0.1806,
-     "calo_massimo": -0.3027,
-     "capitale_finale": 997.7167
+     "operazioni_mese": 5.7083,
+     "rend_mensile_medio": 0.0001,
+     "mesi_positivi": 0.4861,
+     "mesi_sopra_3_5": 0.1389,
+     "calo_massimo": -0.2983,
+     "capitale_finale": 1008.9421
     },
     "netto_2.5%": -0.0175,
     "in_utile_netto_2.5%": 0.3435,
     "portafoglio_2.5%": {
-     "operazioni_mese": 6.0556,
-     "rend_mensile_medio": -0.0182,
-     "mesi_positivi": 0.2778,
-     "mesi_sopra_3_5": 0.1111,
-     "calo_massimo": -1.3747,
-     "capitale_finale": -310.2833
+     "operazioni_mese": 3.1389,
+     "rend_mensile_medio": -0.0103,
+     "mesi_positivi": 0.3194,
+     "mesi_sopra_3_5": 0.0278,
+     "calo_massimo": -0.755,
+     "capitale_finale": 259.5015
     }
    },
    "2023-2026": {
@@ -512,22 +576,22 @@
     "netto_1.0%": -0.006,
     "in_utile_netto_1.0%": 0.4724,
     "portafoglio_1.0%": {
-     "operazioni_mese": 6.4375,
-     "rend_mensile_medio": -0.0081,
-     "mesi_positivi": 0.5,
-     "mesi_sopra_3_5": 0.0833,
-     "calo_massimo": -0.4982,
-     "capitale_finale": 608.9971
+     "operazioni_mese": 4.8542,
+     "rend_mensile_medio": -0.0077,
+     "mesi_positivi": 0.4375,
+     "mesi_sopra_3_5": 0.0417,
+     "calo_massimo": -0.4311,
+     "capitale_finale": 631.1144
     },
     "netto_2.5%": -0.021,
     "in_utile_netto_2.5%": 0.3293,
     "portafoglio_2.5%": {
-     "operazioni_mese": 6.4375,
-     "rend_mensile_medio": -0.0275,
-     "mesi_positivi": 0.1875,
-     "mesi_sopra_3_5": 0.0417,
-     "calo_massimo": -1.3175,
-     "capitale_finale": -318.0029
+     "operazioni_mese": 2.8542,
+     "rend_mensile_medio": -0.0169,
+     "mesi_positivi": 0.1458,
+     "mesi_sopra_3_5": 0.0208,
+     "calo_massimo": -0.8103,
+     "capitale_finale": 189.6602
     }
    }
   },
@@ -545,22 +609,22 @@
     "netto_1.0%": 0.003,
     "in_utile_netto_1.0%": 0.5082,
     "portafoglio_1.0%": {
-     "operazioni_mese": 4.8889,
-     "rend_mensile_medio": 0.0021,
-     "mesi_positivi": 0.5278,
-     "mesi_sopra_3_5": 0.25,
-     "calo_massimo": -0.253,
-     "capitale_finale": 1151.9751
+     "operazioni_mese": 4.8056,
+     "rend_mensile_medio": 0.0025,
+     "mesi_positivi": 0.5417,
+     "mesi_sopra_3_5": 0.2361,
+     "calo_massimo": -0.2482,
+     "capitale_finale": 1180.3208
     },
     "netto_2.5%": -0.012,
     "in_utile_netto_2.5%": 0.4238,
     "portafoglio_2.5%": {
-     "operazioni_mese": 4.8889,
-     "rend_mensile_medio": -0.0126,
-     "mesi_positivi": 0.375,
-     "mesi_sopra_3_5": 0.1944,
-     "calo_massimo": -0.9204,
-     "capitale_finale": 95.9751
+     "operazioni_mese": 2.5139,
+     "rend_mensile_medio": -0.0112,
+     "mesi_positivi": 0.2917,
+     "mesi_sopra_3_5": 0.0556,
+     "calo_massimo": -0.8051,
+     "capitale_finale": 194.937
     }
    },
    "2023-2026": {
@@ -576,22 +640,22 @@
     "netto_1.0%": -0.0055,
     "in_utile_netto_1.0%": 0.4639,
     "portafoglio_1.0%": {
-     "operazioni_mese": 5.2292,
-     "rend_mensile_medio": -0.0007,
-     "mesi_positivi": 0.5208,
-     "mesi_sopra_3_5": 0.2292,
-     "calo_massimo": -0.3775,
-     "capitale_finale": 964.5602
+     "operazioni_mese": 4.4167,
+     "rend_mensile_medio": -0.0076,
+     "mesi_positivi": 0.5,
+     "mesi_sopra_3_5": 0.1875,
+     "calo_massimo": -0.4509,
+     "capitale_finale": 635.8734
     },
     "netto_2.5%": -0.0205,
     "in_utile_netto_2.5%": 0.3952,
     "portafoglio_2.5%": {
-     "operazioni_mese": 5.2292,
-     "rend_mensile_medio": -0.0164,
-     "mesi_positivi": 0.3958,
-     "mesi_sopra_3_5": 0.2083,
-     "calo_massimo": -0.9011,
-     "capitale_finale": 211.5602
+     "operazioni_mese": 3.2708,
+     "rend_mensile_medio": -0.014,
+     "mesi_positivi": 0.375,
+     "mesi_sopra_3_5": 0.1042,
+     "calo_massimo": -0.7061,
+     "capitale_finale": 327.2134
     }
    }
   },
@@ -609,22 +673,22 @@
     "netto_1.0%": -0.0042,
     "in_utile_netto_1.0%": 0.4276,
     "portafoglio_1.0%": {
-     "operazioni_mese": 12.9583,
-     "rend_mensile_medio": -0.0127,
-     "mesi_positivi": 0.3333,
-     "mesi_sopra_3_5": 0.1111,
-     "calo_massimo": -0.9191,
-     "capitale_finale": 82.9858
+     "operazioni_mese": 9.3889,
+     "rend_mensile_medio": -0.008,
+     "mesi_positivi": 0.3472,
+     "mesi_sopra_3_5": 0.0833,
+     "calo_massimo": -0.5754,
+     "capitale_finale": 427.1798
     },
     "netto_2.5%": -0.0192,
     "in_utile_netto_2.5%": 0.2681,
     "portafoglio_2.5%": {
-     "operazioni_mese": 12.9583,
-     "rend_mensile_medio": -0.0516,
-     "mesi_positivi": 0.0972,
-     "mesi_sopra_3_5": 0.0417,
-     "calo_massimo": -3.716,
-     "capitale_finale": -2716.0142
+     "operazioni_mese": 2.5833,
+     "rend_mensile_medio": -0.0111,
+     "mesi_positivi": 0.0278,
+     "mesi_sopra_3_5": 0.0,
+     "calo_massimo": -0.8025,
+     "capitale_finale": 197.5112
     }
    },
    "2023-2026": {
@@ -640,22 +704,22 @@
     "netto_1.0%": -0.0078,
     "in_utile_netto_1.0%": 0.3842,
     "portafoglio_1.0%": {
-     "operazioni_mese": 14.5208,
-     "rend_mensile_medio": -0.0177,
-     "mesi_positivi": 0.2708,
-     "mesi_sopra_3_5": 0.1667,
-     "calo_massimo": -0.8666,
-     "capitale_finale": 150.2551
+     "operazioni_mese": 11.0625,
+     "rend_mensile_medio": -0.0117,
+     "mesi_positivi": 0.25,
+     "mesi_sopra_3_5": 0.1458,
+     "calo_massimo": -0.6464,
+     "capitale_finale": 438.3594
     },
     "netto_2.5%": -0.0228,
     "in_utile_netto_2.5%": 0.2506,
     "portafoglio_2.5%": {
-     "operazioni_mese": 14.5208,
-     "rend_mensile_medio": -0.0613,
-     "mesi_positivi": 0.1875,
-     "mesi_sopra_3_5": 0.0417,
-     "calo_massimo": -2.9407,
-     "capitale_finale": -1940.7449
+     "operazioni_mese": 4.4583,
+     "rend_mensile_medio": -0.0168,
+     "mesi_positivi": 0.0833,
+     "mesi_sopra_3_5": 0.0,
+     "calo_massimo": -0.8043,
+     "capitale_finale": 195.7467
     }
    }
   },
@@ -673,22 +737,22 @@
     "netto_1.0%": 0.0024,
     "in_utile_netto_1.0%": 0.4977,
     "portafoglio_1.0%": {
-     "operazioni_mese": 8.8056,
-     "rend_mensile_medio": 0.0108,
-     "mesi_positivi": 0.5694,
-     "mesi_sopra_3_5": 0.3056,
-     "calo_massimo": -0.2534,
-     "capitale_finale": 1775.5624
+     "operazioni_mese": 8.4861,
+     "rend_mensile_medio": 0.0097,
+     "mesi_positivi": 0.5556,
+     "mesi_sopra_3_5": 0.25,
+     "calo_massimo": -0.2523,
+     "capitale_finale": 1701.6763
     },
     "netto_2.5%": -0.0126,
     "in_utile_netto_2.5%": 0.4078,
     "portafoglio_2.5%": {
-     "operazioni_mese": 8.8056,
-     "rend_mensile_medio": -0.0156,
-     "mesi_positivi": 0.3889,
-     "mesi_sopra_3_5": 0.1389,
-     "calo_massimo": -1.1224,
-     "capitale_finale": -126.4376
+     "operazioni_mese": 1.9861,
+     "rend_mensile_medio": -0.0112,
+     "mesi_positivi": 0.0694,
+     "mesi_sopra_3_5": 0.0139,
+     "calo_massimo": -0.8109,
+     "capitale_finale": 193.715
     }
    },
    "2023-2026": {
@@ -704,22 +768,86 @@
     "netto_1.0%": -0.0045,
     "in_utile_netto_1.0%": 0.4544,
     "portafoglio_1.0%": {
-     "operazioni_mese": 9.7292,
-     "rend_mensile_medio": -0.0165,
-     "mesi_positivi": 0.4167,
-     "mesi_sopra_3_5": 0.2292,
-     "calo_massimo": -0.9578,
-     "capitale_finale": 209.7409
+     "operazioni_mese": 6.1875,
+     "rend_mensile_medio": -0.0132,
+     "mesi_positivi": 0.4583,
+     "mesi_sopra_3_5": 0.125,
+     "calo_massimo": -0.6566,
+     "capitale_finale": 368.4124
     },
     "netto_2.5%": -0.0195,
     "in_utile_netto_2.5%": 0.3886,
     "portafoglio_2.5%": {
-     "operazioni_mese": 9.7292,
-     "rend_mensile_medio": -0.0457,
-     "mesi_positivi": 0.2708,
-     "mesi_sopra_3_5": 0.1042,
-     "calo_massimo": -2.1913,
-     "capitale_finale": -1191.2591
+     "operazioni_mese": 3.4792,
+     "rend_mensile_medio": -0.017,
+     "mesi_positivi": 0.2083,
+     "mesi_sopra_3_5": 0.0208,
+     "calo_massimo": -0.8149,
+     "capitale_finale": 185.1398
+    }
+   }
+  },
+  "trimestrali_attrav_entrambi": {
+   "2017-2022": {
+    "operazioni": 157,
+    "giorni_medi": 6.1,
+    "lordo_medio": 0.02,
+    "lordo_mediano": 0.0082,
+    "vs_spy": 0.0143,
+    "vs_media": 0.0121,
+    "t_vs_media": 1.408,
+    "in_utile_lordo": 0.5541,
+    "peggior_5pct": -0.1059,
+    "netto_1.0%": 0.01,
+    "in_utile_netto_1.0%": 0.4841,
+    "portafoglio_1.0%": {
+     "operazioni_mese": 1.9167,
+     "rend_mensile_medio": 0.0038,
+     "mesi_positivi": 0.3194,
+     "mesi_sopra_3_5": 0.1111,
+     "calo_massimo": -0.0826,
+     "capitale_finale": 1270.3756
+    },
+    "netto_2.5%": -0.005,
+    "in_utile_netto_2.5%": 0.4331,
+    "portafoglio_2.5%": {
+     "operazioni_mese": 1.8194,
+     "rend_mensile_medio": -0.0024,
+     "mesi_positivi": 0.2778,
+     "mesi_sopra_3_5": 0.0694,
+     "calo_massimo": -0.2461,
+     "capitale_finale": 824.739
+    }
+   },
+   "2023-2026": {
+    "operazioni": 155,
+    "giorni_medi": 6.1,
+    "lordo_medio": 0.0129,
+    "lordo_mediano": 0.0015,
+    "vs_spy": 0.0095,
+    "vs_media": 0.0125,
+    "t_vs_media": -0.2848,
+    "in_utile_lordo": 0.5032,
+    "peggior_5pct": -0.1576,
+    "netto_1.0%": 0.0029,
+    "in_utile_netto_1.0%": 0.4452,
+    "portafoglio_1.0%": {
+     "operazioni_mese": 2.7917,
+     "rend_mensile_medio": 0.0021,
+     "mesi_positivi": 0.2917,
+     "mesi_sopra_3_5": 0.125,
+     "calo_massimo": -0.2692,
+     "capitale_finale": 1099.7887
+    },
+    "netto_2.5%": -0.0121,
+    "in_utile_netto_2.5%": 0.3806,
+    "portafoglio_2.5%": {
+     "operazioni_mese": 2.3958,
+     "rend_mensile_medio": -0.0099,
+     "mesi_positivi": 0.125,
+     "mesi_sopra_3_5": 0.0833,
+     "calo_massimo": -0.4969,
+     "capitale_finale": 524.5519
     }
    }
   }
