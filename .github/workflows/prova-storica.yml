@@ -42,7 +42,9 @@ jobs:
       - name: Prova
         run: test -f prova_storica/risultati/risultati.json || python -m prova_storica.prova
       - name: Analisi dei rialzi oltre il 50%
-        run: python -m prova_storica.vincitori
+        run: test -f prova_storica/risultati/vincitori.json || python -m prova_storica.vincitori
+      - name: Verifica del segnale carenza
+        run: python -m prova_storica.verifica_carenza
       - name: Salva i risultati sul ramo
         run: |
           git config user.name "radar-bot"
