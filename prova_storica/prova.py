@@ -154,6 +154,11 @@ def esegui(M, j, e, regola):
             s = p0 if h else p0 * .97
             if k > e and o <= s:
                 return k, r + q * (o / p0 - 1)
+            if regola.get("ottimista") and not h and hi >= p0 * 1.02:   # stesso giorno: prima il profitto, poi lo stop
+                r, q, h = .01, .5, True
+                if hi >= p0 * 1.05:
+                    return k, .035
+                s = p0 if lo <= p0 * .97 else 0
             if lo <= s:
                 return k, r + q * (s / p0 - 1)
             if not h and hi >= p0 * 1.02:
@@ -205,11 +210,14 @@ def sintesi(M, op):
 
 def portafoglio(M, d, costo, a, b):
     """1.000 di capitale, 5 posti da 200 non reinvestiti; a parità di giorno vince il rango più alto."""
-    aperte, presi = [], []
+    aperte, presi, chiuso = [], [], 0.0
     for r in d.sort_values(["e", "rango"], ascending=[True, False]).itertuples():
+        chiuso += sum(x[2] for x in aperte if x[0] < r.e)
         aperte = [x for x in aperte if x[0] >= r.e]
+        if 1000 + chiuso - 200 * len(aperte) < 200:
+            continue
         if len(aperte) < 5 and all(x[1] != r.j for x in aperte):
-            aperte.append((r.u, r.j)); presi.append((r.u, 200 * (r.lordo - costo)))
+            aperte.append((r.u, r.j, 200 * (r.lordo - costo))); presi.append((r.u, 200 * (r.lordo - costo)))
     mesi = pd.period_range(a, min(pd.Timestamp(b), M.giorni[-1]), freq="M")
     pnl = pd.Series(0.0, index=mesi)
     for u, x in presi:
@@ -241,7 +249,7 @@ def prepara_conti(M):
     return out
 
 
-def c_attuale(M):
+def c_attuale(M, ottimista=False):
     with np.errstate(all="ignore"):
         trend = (M.C > M.sma200) * 10.0 + (M.sma50 > M.sma200) * 8.0 + (M.C > M.sma50) * 7.0
         ok = M.liq
@@ -251,7 +259,7 @@ def c_attuale(M):
         giu = pd.DataFrame(np.where(ch < 0, M.V, 0)).rolling(50).sum().to_numpy()
         p = np.where(ok, trend + 15 * rk(M.r126) + 10 * rk(M.r63) + 7.5 * rk(su / giu) + 7.5 * rk(M.C / M.max52), -1)
     p = np.nan_to_num(p, nan=-1)
-    reg = {"tipo": "attuale", "max": 20}
+    reg = {"tipo": "attuale", "max": 20, "ottimista": ottimista}
     return [(s, int(j), p[s, j], reg) for s in range(252, len(p)) for j in np.argsort(-p[s])[:3] if p[s, j] > 0]
 
 
@@ -338,7 +346,7 @@ def c_trimestrali(M, E):
         if s:
             pari.setdefault(s, []).append(t)
     annunci = {s: sorted((k + 1, t, x) for t in ts for k, x, _ in E[t] if np.isfinite(x)) for s, ts in pari.items()}
-    seg = {k: [] for k in ["prima_tutti", "attrav_tutti", "prima_storia", "attrav_storia", "prima_pari", "attrav_pari"]}
+    seg = {k: [] for k in ["prima_tutti", "attrav_tutti", "prima_storia", "attrav_storia", "prima_pari", "attrav_pari", "attrav_entrambi"]}
     eventi = []
     for t in M.tick:
         j, ev = M.col[t], E[t]
@@ -373,6 +381,8 @@ def c_trimestrali(M, E):
                 if f["fine"] >= vero:
                     f = {"tipo": "tempo", "fine": vero + 1}
                 seg["prima_pari"].append((sp, j, q, f)); seg["attrav_pari"].append((sp, j, q, attr))
+            if storia and buoni:
+                seg["attrav_entrambi"].append((sp, j, np.mean(vic), attr))
             eventi.append((M.giorni[vero], reaz, reaz_g, storia, buoni))
     ev = pd.DataFrame(eventi, columns=["data", "reaz", "reaz_g", "storia", "pari"])
     prev = {}
@@ -401,7 +411,7 @@ def main(dati=None):
     B, E = prepara_bilanci(M), prepara_conti(M)
     sett, storia = c_carenza_settore(M, B)
     tri, prev = c_trimestrali(M, E)
-    criteri = {"attuale_tecnico": c_attuale(M), "carenza_societa": c_carenza(M, B), "carenza_settore": sett,
+    criteri = {"attuale_tecnico": c_attuale(M), "attuale_ottimista": c_attuale(M, True), "carenza_societa": c_carenza(M, B), "carenza_settore": sett,
                "aspettative_in_salita": c_aspettative(M, B), "massimi_52_settimane": c_massimi(M),
                **{f"trimestrali_{k}": v for k, v in tri.items()}}
     ris = {"copertura": {"prime_sedute": str(M.giorni[0].date()), "ultima_seduta": str(M.giorni[-1].date()),
